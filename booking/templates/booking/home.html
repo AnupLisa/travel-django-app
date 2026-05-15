@@ -1,0 +1,62 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div>
+            <h1>Book bus tickets instantly</h1>
+            <p>Search routes, compare prices, and reserve seats on top bus operators.</p>
+        </div>
+        <form method="get" class="search-form">
+            {{ form.from_city }}
+            {{ form.to_city }}
+            {{ form.date }}
+            <button type="submit">Search buses</button>
+        </form>
+    </div>
+</section>
+
+<section class="results container">
+    <h2>Available buses</h2>
+    {% if trips %}
+        <div class="trip-list">
+            {% for trip in trips %}
+                <article class="trip-card">
+                    <div class="trip-head">
+                        <div>
+                            <span class="badge">{{ trip.bus_type }}</span>
+                            <h3>{{ trip.from_city.name }} → {{ trip.to_city.name }}</h3>
+                        </div>
+                        <div class="price">₹{{ trip.price }}</div>
+                    </div>
+                    <div class="trip-details">
+                        <div>
+                            <strong>{{ trip.departure_time|time:'H:i' }}</strong>
+                            <span>Depart</span>
+                        </div>
+                        <div>
+                            <strong>{{ trip.arrival_time|time:'H:i' }}</strong>
+                            <span>Arrive</span>
+                        </div>
+                        <div>
+                            <strong>{{ trip.duration }}</strong>
+                            <span>Duration</span>
+                        </div>
+                        <div>
+                            <strong>{{ trip.available_seats }}</strong>
+                            <span>Seats left</span>
+                        </div>
+                    </div>
+                    <div class="trip-meta">
+                        <span>{{ trip.operator.name }} • Rating {{ trip.operator.rating }}</span>
+                        <a class="button" href="{% url 'book_trip' trip.id %}">Book now</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No trips match your search. Try different cities or a later date.</p>
+    {% endif %}
+</section>
+{% endblock %}

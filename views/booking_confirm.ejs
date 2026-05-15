@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">BusBook</a>
+      <nav>
+        <a href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="container booking-section">
+      <% if (confirm) { %>
+        <div class="confirmation-card">
+          <h2>Booking confirmed</h2>
+          <p>Thank you, <%= booking.passenger_name %>. Your seats are reserved.</p>
+          <ul>
+            <li>Route: <%= booking.from_city_name %> → <%= booking.to_city_name %></li>
+            <li>Date: <%= new Date(booking.trip_date).toISOString().slice(0,10) %></li>
+            <li>Departure: <%= booking.departure_time.slice(0,5) %></li>
+            <li>Seats: <%= booking.seats_booked %></li>
+            <li>Total paid: ₹<%= (booking.price * booking.seats_booked).toFixed(2) %></li>
+          </ul>
+          <a class="button" href="/">Search more buses</a>
+        </div>
+      <% } else { %>
+        <div class="booking-card">
+          <h2>Confirm booking for <%= trip.from_city_name %> → <%= trip.to_city_name %></h2>
+          <p><%= new Date(trip.trip_date).toISOString().slice(0,10) %> • ₹<%= trip.price %> • <%= trip.bus_type %></p>
+          <% if (errors.length) { %>
+            <div class="error-card">
+              <ul>
+                <% errors.forEach((error) => { %>
+                  <li><%= error %></li>
+                <% }); %>
+              </ul>
+            </div>
+          <% } %>
+          <form method="post">
+            <input type="text" name="passenger_name" placeholder="Full name" value="<%= form.passenger_name || '' %>" />
+            <input type="email" name="email" placeholder="Email address" value="<%= form.email || '' %>" />
+            <input type="text" name="phone" placeholder="Mobile number" value="<%= form.phone || '' %>" />
+            <input type="number" name="seats_booked" min="1" max="6" placeholder="Seats" value="<%= form.seats_booked || 1 %>" />
+            <button class="button" type="submit">Confirm Booking</button>
+          </form>
+        </div>
+      <% } %>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Bus booking demo built with Node.js and MySQL.</p>
+    </div>
+  </footer>
+</body>
+</html>

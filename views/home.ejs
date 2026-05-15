@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Booking</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">BusBook</a>
+      <nav>
+        <a href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <h1>Book bus tickets instantly</h1>
+          <p>Search routes, compare prices, and reserve seats on top bus operators.</p>
+        </div>
+        <form method="get" class="search-form">
+          <input type="text" name="from_city" placeholder="From city" value="<%= search.from_city %>" />
+          <input type="text" name="to_city" placeholder="To city" value="<%= search.to_city %>" />
+          <input type="date" name="date" value="<%= search.date %>" />
+          <button type="submit">Search buses</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="results container">
+      <h2>Available buses</h2>
+      <% if (trips.length) { %>
+        <div class="trip-list">
+          <% trips.forEach((trip) => { %>
+            <article class="trip-card">
+              <div class="trip-head">
+                <div>
+                  <span class="badge"><%= trip.bus_type %></span>
+                  <h3><%= trip.from_city_name %> → <%= trip.to_city_name %></h3>
+                </div>
+                <div class="price">₹<%= trip.price %></div>
+              </div>
+              <div class="trip-details">
+                <div>
+                  <strong><%= trip.departure_time.slice(0,5) %></strong>
+                  <span>Depart</span>
+                </div>
+                <div>
+                  <strong><%= trip.arrival_time.slice(0,5) %></strong>
+                  <span>Arrive</span>
+                </div>
+                <div>
+                  <strong><%= trip.duration %></strong>
+                  <span>Duration</span>
+                </div>
+                <div>
+                  <strong><%= trip.available_seats %></strong>
+                  <span>Seats left</span>
+                </div>
+              </div>
+              <div class="trip-meta">
+                <span><%= trip.operator_name %> • Rating <%= trip.operator_rating %></span>
+                <a class="button" href="/book/<%= trip.id %>">Book now</a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p>No trips match your search. Try different cities or a later date.</p>
+      <% } %>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Bus booking demo built with Node.js and MySQL.</p>
+    </div>
+  </footer>
+</body>
+</html>

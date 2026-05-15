@@ -1,0 +1,31 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="container booking-section">
+    {% if confirm %}
+        <div class="confirmation-card">
+            <h2>Booking confirmed</h2>
+            <p>Thank you, {{ booking.passenger_name }}. Your seats are reserved.</p>
+            <ul>
+                <li>Route: {{ booking.trip.from_city.name }} → {{ booking.trip.to_city.name }}</li>
+                <li>Date: {{ booking.trip.date }}</li>
+                <li>Departure: {{ booking.trip.departure_time|time:'H:i' }}</li>
+                <li>Seats: {{ booking.seats_booked }}</li>
+                <li>Total paid: ₹{{ booking.trip.price|floatformat:2 }}</li>
+            </ul>
+            <a class="button" href="{% url 'home' %}">Search more buses</a>
+        </div>
+    {% else %}
+        <div class="booking-card">
+            <h2>Confirm booking for {{ trip.from_city.name }} → {{ trip.to_city.name }}</h2>
+            <p>{{ trip.date }} • ₹{{ trip.price }} • {{ trip.bus_type }}</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="button" type="submit">Confirm Booking</button>
+            </form>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
